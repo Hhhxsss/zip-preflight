@@ -74,8 +74,18 @@ def _parser() -> argparse.ArgumentParser:
     config.add_argument(
         "--no-config", action="store_true", help="Skip the current directory's .zip-preflight.json"
     )
-    parser.add_argument("--format", choices=("text", "json"), default=argparse.SUPPRESS)
-    parser.add_argument("--fail-on", choices=("warning", "error"), default=argparse.SUPPRESS)
+    parser.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default=argparse.SUPPRESS,
+        help="Report format (default: text)",
+    )
+    parser.add_argument(
+        "--fail-on",
+        choices=("warning", "error"),
+        default=argparse.SUPPRESS,
+        help="Minimum finding severity that makes the check fail (default: warning)",
+    )
     parser.add_argument("--max-entries", type=_positive_int, default=argparse.SUPPRESS)
     parser.add_argument(
         "--max-total-size", type=_positive_int, default=argparse.SUPPRESS, metavar="BYTES"
@@ -83,7 +93,13 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--max-member-size", type=_positive_int, default=argparse.SUPPRESS, metavar="BYTES"
     )
-    parser.add_argument("--max-ratio", type=_positive_float, default=argparse.SUPPRESS)
+    parser.add_argument(
+        "--max-ratio",
+        type=_positive_float,
+        default=argparse.SUPPRESS,
+        metavar="RATIO",
+        help="Maximum allowed declared compression ratio",
+    )
     ignore = parser.add_mutually_exclusive_group()
     ignore.add_argument(
         "--ignore-rule",

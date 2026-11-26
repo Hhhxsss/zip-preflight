@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Explain report format, failure threshold, and compression-ratio options in CLI help.
 - Show the unsupported ZIP compression method number in desktop finding details.
 
 ## 0.2.1 — 2026-11-19
