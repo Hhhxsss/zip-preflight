@@ -86,12 +86,26 @@ def _parser() -> argparse.ArgumentParser:
         default=argparse.SUPPRESS,
         help="Minimum finding severity that makes the check fail (default: warning)",
     )
-    parser.add_argument("--max-entries", type=_positive_int, default=argparse.SUPPRESS)
     parser.add_argument(
-        "--max-total-size", type=_positive_int, default=argparse.SUPPRESS, metavar="BYTES"
+        "--max-entries",
+        type=_positive_int,
+        default=argparse.SUPPRESS,
+        metavar="N",
+        help="Maximum entries to inspect per archive (default: 100000)",
     )
     parser.add_argument(
-        "--max-member-size", type=_positive_int, default=argparse.SUPPRESS, metavar="BYTES"
+        "--max-total-size",
+        type=_positive_int,
+        default=argparse.SUPPRESS,
+        metavar="BYTES",
+        help="Maximum declared uncompressed size per archive (default: 10 GiB)",
+    )
+    parser.add_argument(
+        "--max-member-size",
+        type=_positive_int,
+        default=argparse.SUPPRESS,
+        metavar="BYTES",
+        help="Maximum declared uncompressed size per entry (default: 2 GiB)",
     )
     parser.add_argument(
         "--max-ratio",
