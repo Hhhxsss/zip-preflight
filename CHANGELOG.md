@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Define the compression ratio limit directly in CLI help.
 - Explain archive entry and declared-size limits in CLI help.
 - Explain report format, failure threshold, and compression-ratio options in CLI help.
 - Show the unsupported ZIP compression method number in desktop finding details.

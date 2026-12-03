@@ -112,7 +112,10 @@ def _parser() -> argparse.ArgumentParser:
         type=_positive_float,
         default=argparse.SUPPRESS,
         metavar="RATIO",
-        help="Maximum allowed declared compression ratio",
+        help=(
+            "Maximum declared uncompressed-to-compressed size ratio per entry "
+            "(default: 1000:1)"
+        ),
     )
     ignore = parser.add_mutually_exclusive_group()
     ignore.add_argument(
