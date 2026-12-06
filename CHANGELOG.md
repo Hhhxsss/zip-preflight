@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Show configuration and command-line precedence in CLI help.
 - Define the compression ratio limit directly in CLI help.
 - Explain archive entry and declared-size limits in CLI help.
 - Explain report format, failure threshold, and compression-ratio options in CLI help.

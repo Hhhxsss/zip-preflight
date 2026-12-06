@@ -60,6 +60,10 @@ def _parser() -> argparse.ArgumentParser:
         description=(
             "Check ZIP metadata for portability and extraction hazards; never extract files."
         ),
+        epilog=(
+            "Configuration files override built-in defaults; explicit command-line "
+            "options take precedence over configuration."
+        ),
     )
     parser.add_argument("archives", nargs="+", help="ZIP paths or quoted glob patterns")
     parser.add_argument("--version", action="version", version=f"zip-preflight {__version__}")
