@@ -74,7 +74,11 @@ def _parser() -> argparse.ArgumentParser:
         help="List rule codes accepted by --ignore-rule and exit",
     )
     config = parser.add_mutually_exclusive_group()
-    config.add_argument("--config", metavar="PATH", help="Read a JSON configuration file")
+    config.add_argument(
+        "--config",
+        metavar="PATH",
+        help="Read a JSON configuration file (default: auto-detect .zip-preflight.json)",
+    )
     config.add_argument(
         "--no-config", action="store_true", help="Skip the current directory's .zip-preflight.json"
     )
