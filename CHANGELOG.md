@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add a button to copy the selected desktop finding's explanation and advice.
 - Explain automatic configuration-file discovery in CLI help.
 - Show configuration and command-line precedence in CLI help.
 - Define the compression ratio limit directly in CLI help.

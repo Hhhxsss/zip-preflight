@@ -73,6 +73,10 @@ class ResultWindow:
         self.save_button.pack(side="left", padx=(0, 8))
         self.copy_button = ttk.Button(buttons, text="复制结果", command=self.copy)
         self.copy_button.pack(side="left")
+        self.copy_finding_button = ttk.Button(
+            buttons, text="复制问题", command=self.copy_finding
+        )
+        self.copy_finding_button.pack(side="left", padx=(8, 0))
 
         self.filename = tk.StringVar(value="选择一个 ZIP，或在文件上右键使用 zip-preflight。")
         ttk.Label(outer, textvariable=self.filename, wraplength=950).grid(
@@ -169,6 +173,11 @@ class ResultWindow:
         enabled = self.report is not None and not self.busy
         for button in (self.save_button, self.copy_button):
             button.state(["!disabled"] if enabled else ["disabled"])
+        self.copy_finding_button.state(
+            ["!disabled"]
+            if enabled and self.tree.selection()
+            else ["disabled"]
+        )
         count = len(self.report.findings) if self.report else 0
         self.previous_button.state(
             ["!disabled"] if not self.busy and self.page > 0 else ["disabled"]
@@ -320,6 +329,7 @@ class ResultWindow:
         selection = self.tree.selection()
         if selection and self.report is not None:
             self._details(finding_details(self.report.findings[int(selection[0])], self.settings))
+        self._buttons()
 
     def save(self) -> None:
         from tkinter import filedialog
@@ -357,6 +367,15 @@ class ResultWindow:
             self.root.clipboard_clear()
             self.root.clipboard_append(text_report(self.report, self.settings))
             self.note.set("完整检查结果已复制。")
+
+    def copy_finding(self) -> None:
+        selection = self.tree.selection()
+        if self.report is None or self.busy or not selection:
+            return
+        finding = self.report.findings[int(selection[0])]
+        self.root.clipboard_clear()
+        self.root.clipboard_append(finding_details(finding, self.settings))
+        self.note.set("当前问题的说明与建议已复制。")
 
     def manage_menu(self) -> None:
         from tkinter import messagebox
